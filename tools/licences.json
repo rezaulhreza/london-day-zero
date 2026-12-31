@@ -1,0 +1,543 @@
+{
+ "cc_by_4.0": {
+  "bus_rt": {
+   "uid": "b5748f1728cd48d09b7eed65cfbca4da",
+   "title": "AEC Regent III",
+   "author": "Rene Koh",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/aec-regent-iii-b5748f1728cd48d09b7eed65cfbca4da",
+   "mb": 26.1
+  },
+  "bus_low": {
+   "uid": "b809e5698e3444a3b62bb58654caac75",
+   "title": "Low Detail London Bus",
+   "author": "JohnnySix",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/low-detail-london-bus-b809e5698e3444a3b62bb58654caac75",
+   "mb": 0.1
+  },
+  "pol_focus": {
+   "uid": "9936a4c775f442549005a6cf83d1de21",
+   "title": "Ford Focus British Police Car, UK",
+   "author": "David_Holiday",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/ford-focus-british-police-car-uk-9936a4c775f442549005a6cf83d1de21",
+   "mb": 15.0
+  },
+  "pol_volvo": {
+   "uid": "a6e99776c35645c5b11e03a753f7c3e7",
+   "title": "Volvo Police Car-British Police",
+   "author": "David_Holiday",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/volvo-police-car-british-police-a6e99776c35645c5b11e03a753f7c3e7",
+   "mb": 1.6
+  },
+  "civil": {
+   "uid": "8ff2a13f30914932a70c7950cfa58465",
+   "title": "Generic civil service vehicles pack",
+   "author": "Comrade1280",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/generic-civil-service-vehicles-pack-8ff2a13f30914932a70c7950cfa58465",
+   "mb": 22.6
+  },
+  "cars": {
+   "uid": "20f9af9b8a404d5cb022ac6fe87f21f5",
+   "title": "Generic passenger car pack",
+   "author": "Comrade1280",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5",
+   "mb": 11.8
+  },
+  "gaz_amb": {
+   "uid": "f3daf79ea4e843c8a159e8ead7af6e74",
+   "title": "ГАЗ-3221 Скорая помощь / GAZ-3221 Ambulance R.2",
+   "author": "Yo.Ri",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/3221-gaz-3221-ambulance-r2-f3daf79ea4e843c8a159e8ead7af6e74",
+   "mb": 0.9
+  },
+  "burnt": {
+   "uid": "701066df6b914fd08318524c7ccd96a7",
+   "title": "Burned-out Cars",
+   "author": "Renafox",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/burned-out-cars-701066df6b914fd08318524c7ccd96a7",
+   "mb": 11.3
+  },
+  "van": {
+   "uid": "c07ae5e9ed614152a72acbed1026ffb9",
+   "title": "Low Poly White Van",
+   "author": "AirStudios",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/low-poly-white-van-c07ae5e9ed614152a72acbed1026ffb9",
+   "mb": 0.8
+  },
+  "bigben": {
+   "uid": "9a1c691fac774bcca4e2ba565c4c9d9b",
+   "title": "Clock Tower (Big Ben)",
+   "author": "ManySince910",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/clock-tower-big-ben-9a1c691fac774bcca4e2ba565c4c9d9b",
+   "mb": 2.6
+  },
+  "tel_a": {
+   "uid": "66ab8d583ca24a0fa20f6096f66396b9",
+   "title": "HomeWork 8. Part 1. The red telephone box",
+   "author": "rus.zam56",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/homework-8-part-1-the-red-telephone-box-66ab8d583ca24a0fa20f6096f66396b9",
+   "mb": 1.4
+  },
+  "tel_b": {
+   "uid": "0fdfe616df064592b8c5ea8ed632e248",
+   "title": "Home Work 8. Part 2.The red telephone box. Old.",
+   "author": "rus.zam56",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/home-work-8-part-2the-red-telephone-box-old-0fdfe616df064592b8c5ea8ed632e248",
+   "mb": 2.4
+  },
+  "tel_c": {
+   "uid": "6eae0ad6204747f683cae4012dc3f8ce",
+   "title": "London telephone booth",
+   "author": "Mahdi.G",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/london-telephone-booth-6eae0ad6204747f683cae4012dc3f8ce",
+   "mb": 0.5
+  },
+  "bat_a": {
+   "uid": "6f24deddfbca4ce38f070b69594ccf9b",
+   "title": "SS Cricket Bat (game ready)",
+   "author": "sm_sahil",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/ss-cricket-bat-game-ready-6f24deddfbca4ce38f070b69594ccf9b",
+   "mb": 1.3
+  },
+  "bat_b": {
+   "uid": "d2d8e37424cb433a8f16c7f51ac5765f",
+   "title": "Cricket Bat(Sports)",
+   "author": "Rohit Pawar",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/cricket-batsports-d2d8e37424cb433a8f16c7f51ac5765f",
+   "mb": 6.1
+  },
+  "sg_a": {
+   "uid": "1e03c51ebc454aeba36ba1c575cff067",
+   "title": "12 Gauge Double Barrel Shotgun [Custom]",
+   "author": "SchrisArt",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/12-gauge-double-barrel-shotgun-custom-1e03c51ebc454aeba36ba1c575cff067",
+   "mb": 32.4
+  },
+  "sg_b": {
+   "uid": "74fe0453d43e4569a2f7e615fdaa99d7",
+   "title": "Low-Poly Fox Sterlingworth Philly",
+   "author": "TastyTony",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/low-poly-fox-sterlingworth-philly-74fe0453d43e4569a2f7e615fdaa99d7",
+   "mb": 0.4
+  },
+  "sg_c": {
+   "uid": "04741a40f2224cffafc343b0236d5bbe",
+   "title": "Double Barrel Shotgun",
+   "author": "Sebastian Kansik",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/double-barrel-shotgun-04741a40f2224cffafc343b0236d5bbe",
+   "mb": 5.1
+  },
+  "fireaxe_a": {
+   "uid": "050805cea4b54e10bfd5dfd6d519435b",
+   "title": "Fire axe FREE",
+   "author": "AZ-DOJO",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/fire-axe-free-050805cea4b54e10bfd5dfd6d519435b",
+   "mb": 4.0
+  },
+  "fireaxe_b": {
+   "uid": "b9d83055bb3b467c88496299c27ceae0",
+   "title": "Fire Axe",
+   "author": "denis_cliofas",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/fire-axe-b9d83055bb3b467c88496299c27ceae0",
+   "mb": 2.6
+  },
+  "fireaxe_c": {
+   "uid": "23cd18766328497286c925705a724b43",
+   "title": "Fireaxe",
+   "author": "Milacetious",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/fireaxe-23cd18766328497286c925705a724b43",
+   "mb": 6.2
+  },
+  "tent_a": {
+   "uid": "36d7107c4a5f4799bac06808aff146b2",
+   "title": "WWII Medical Tent",
+   "author": "creationwasteland",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/wwii-medical-tent-36d7107c4a5f4799bac06808aff146b2",
+   "mb": 3.4
+  },
+  "tent_b": {
+   "uid": "016f79c835e7427a83c434a9d5e8165e",
+   "title": "Military Tent",
+   "author": "dark-minaz",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/military-tent-016f79c835e7427a83c434a9d5e8165e",
+   "mb": 6.0
+  },
+  "tent_c": {
+   "uid": "6f00cbd2cfd54743bad4c056d04ba236",
+   "title": "Medical Tent",
+   "author": "Aidan Callaghan",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/medical-tent-6f00cbd2cfd54743bad4c056d04ba236",
+   "mb": 5.3
+  },
+  "tube_s": {
+   "uid": "09c298622ed74c46bd85d6969396943f",
+   "title": "Bombardier S Train Carriage - London Underground",
+   "author": "timblewee",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/bombardier-s-train-carriage-london-underground-09c298622ed74c46bd85d6969396943f",
+   "mb": 16.7
+  },
+  "tube_59": {
+   "uid": "b364f976f2374335b5ec3627c6a4bf59",
+   "title": "1959 Tube Driver Car - London Underground",
+   "author": "timblewee",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/1959-tube-driver-car-london-underground-b364f976f2374335b5ec3627c6a4bf59",
+   "mb": 16.3
+  },
+  "platform": {
+   "uid": "7645920781ba45d68eeff1ab4d053a03",
+   "title": "Urban Series – Subway Section: Station Platform",
+   "author": "UPWARD",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/urban-series-subway-section-station-platform-7645920781ba45d68eeff1ab4d053a03",
+   "mb": 3.5
+  },
+  "metro": {
+   "uid": "14f5a6534607450d82583e0aa0ed345b",
+   "title": "Metro/Subway Station Interior",
+   "author": "shhiiii",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/metrosubway-station-interior-14f5a6534607450d82583e0aa0ed345b",
+   "mb": 4.9
+  },
+  "hesco": {
+   "uid": "ab21217481094e9a84f989e71fd56a59",
+   "title": "Hesco Barrier PBR",
+   "author": "polbrainstorm",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/hesco-barrier-pbr-ab21217481094e9a84f989e71fd56a59",
+   "mb": 4.1
+  },
+  "chinook": {
+   "uid": "0b76d30d697d4488bd35dee187d95fac",
+   "title": "Ch47",
+   "author": "manilov.ap",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/ch47-0b76d30d697d4488bd35dee187d95fac",
+   "mb": 4.6
+  },
+  "trolley": {
+   "uid": "b96f896453b240ae804d0399f1faf027",
+   "title": "Shopping Cart",
+   "author": "AdrianXY",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/shopping-cart-b96f896453b240ae804d0399f1faf027",
+   "mb": 0.1
+  },
+  "pubbar": {
+   "uid": "e3fe5390541649a0bb4dee299e3b07e7",
+   "title": "Pub counter",
+   "author": "chris_models",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/pub-counter-e3fe5390541649a0bb4dee299e3b07e7",
+   "mb": 10.2
+  },
+  "pubward": {
+   "uid": "38e46e2adbab4542a4af0bd922a2bd83",
+   "title": "Restaurant Pub wardrobe",
+   "author": "chris_models",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/restaurant-pub-wardrobe-38e46e2adbab4542a4af0bd922a2bd83",
+   "mb": 5.2
+  },
+  "lamp_v": {
+   "uid": "c4c987c8e9c24969964749f1312ca3e1",
+   "title": "Victorian Lamp Post #2",
+   "author": "overburn401",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/victorian-lamp-post-2-c4c987c8e9c24969964749f1312ca3e1",
+   "mb": 0.5
+  },
+  "lamp_v1": {
+   "uid": "9632070b7fd743489abc376027ca2330",
+   "title": "Victorian Lamp Post #1",
+   "author": "overburn401",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/victorian-lamp-post-1-9632070b7fd743489abc376027ca2330",
+   "mb": 0.2
+  },
+  "tlight": {
+   "uid": "ab3efdd259a54d4aba5f878eacbe3f20",
+   "title": "Traffic Lights [Street Assets Vol. 02]",
+   "author": "Alt",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/traffic-lights-street-assets-vol-02-ab3efdd259a54d4aba5f878eacbe3f20",
+   "mb": 4.3
+  },
+  "cones": {
+   "uid": "e03b1d2dfdc0416bb8324d15573ea60c",
+   "title": "Traffic Cones",
+   "author": "NotAnotherApocalypticCo.",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/traffic-cones-e03b1d2dfdc0416bb8324d15573ea60c",
+   "mb": 5.0
+  },
+  "postbox": {
+   "uid": "defbe37dbd674c22a608ffe7a7639811",
+   "title": "Royal Mail Post Box FREE 3DScanProjectA6",
+   "author": "Lady Lion Studios",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/royal-mail-post-box-free-3dscanprojecta6-defbe37dbd674c22a608ffe7a7639811",
+   "mb": 64.6
+  },
+  "trees": {
+   "uid": "dbd3f20966de4cae9170413b9c6f891d",
+   "title": "Trees",
+   "author": "DJMaesen",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/trees-dbd3f20966de4cae9170413b9c6f891d",
+   "mb": 10.6
+  },
+  "gates": {
+   "uid": "150c6cd064db4d61aebf50e0e17c562e",
+   "title": "3 Ticket Gates",
+   "author": "€r!c",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/3-ticket-gates-150c6cd064db4d61aebf50e0e17c562e",
+   "mb": 0.9
+  },
+  "terr_shop": {
+   "uid": "78be7bf672ad4ccc8ec28637307d4ac2",
+   "title": "UK Terraced Shop",
+   "author": "Fishboe",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/uk-terraced-shop-78be7bf672ad4ccc8ec28637307d4ac2",
+   "mb": 7.9
+  },
+  "vic_houses": {
+   "uid": "e828daf744724cf58fcdad36583cb501",
+   "title": "Victorian Houses",
+   "author": "meenkatrin",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/victorian-houses-e828daf744724cf58fcdad36583cb501",
+   "mb": 2.0
+  },
+  "amb_de": {
+   "uid": "e6c4858d34f0440394c2aa772ebaca38",
+   "title": "Rettungswagen / Krankenwagen /  Ambulance",
+   "author": "GRIP420",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/rettungswagen-krankenwagen-ambulance-e6c4858d34f0440394c2aa772ebaca38",
+   "mb": 4.6
+  },
+  "hbed": {
+   "uid": "3b2ccb0cc5fc4dda8c929300ccd3d49c",
+   "title": "Old hospital bed (PBR|GR)",
+   "author": "tris.blend",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/old-hospital-bed-pbrgr-3b2ccb0cc5fc4dda8c929300ccd3d49c",
+   "mb": 11.2
+  },
+  "sandbags": {
+   "uid": "8cda4370170746d393aa311a7c080c50",
+   "title": "Sandbags",
+   "author": "Evan",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/sandbags-8cda4370170746d393aa311a7c080c50",
+   "mb": 4.3
+  },
+  "crowd": {
+   "uid": "3cb00ccf0a7e4a6ba6aafcce80810fbe",
+   "title": "Crowd Control Barrier",
+   "author": "Willow Lake Studio",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/crowd-control-barrier-3cb00ccf0a7e4a6ba6aafcce80810fbe",
+   "mb": 0.3
+  },
+  "barric": {
+   "uid": "597732332ee54076898345de1d82530d",
+   "title": "Wood walls",
+   "author": "DJMaesen",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/wood-walls-597732332ee54076898345de1d82530d",
+   "mb": 4.5
+  },
+  "facade": {
+   "uid": "ce2dd86d2f75435f9de729d938a298ad",
+   "title": "House Facade (Exterior Front Door)",
+   "author": "city2025",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/house-facade-exterior-front-door-ce2dd86d2f75435f9de729d938a298ad",
+   "mb": 38.3
+  },
+  "transit": {
+   "uid": "4d7e7de43c6149448d13881f06e903d5",
+   "title": "Transit Van",
+   "author": "Dani Satellite",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/transit-van-4d7e7de43c6149448d13881f06e903d5",
+   "mb": 0.6
+  },
+  "antique": {
+   "uid": "8b0d4ce8f9d143518154e61ce25d305a",
+   "title": "Low Poly Antique Shop | Free download",
+   "author": "JonParrish",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/low-poly-antique-shop-free-download-8b0d4ce8f9d143518154e61ce25d305a",
+   "mb": 34.9
+  },
+  "bakery": {
+   "uid": "29f48c6e52c6447d832bacbc6392d454",
+   "title": "Quaint Victorian Bakery: Game Art Exam",
+   "author": "Christina Lauridsen",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/quaint-victorian-bakery-game-art-exam-29f48c6e52c6447d832bacbc6392d454",
+   "mb": 6.0
+  },
+  "shelf": {
+   "uid": "ef66dd1df6884157ad19f58c73de389a",
+   "title": "Etagère",
+   "author": "__Maros__(oooFFFFEDDMODELS)",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/etagere-ef66dd1df6884157ad19f58c73de389a",
+   "mb": 0.5
+  },
+  "l85": {
+   "uid": "7947aaf7ad88489c82b1152175e24212",
+   "title": "Low-Poly L85a2",
+   "author": "TastyTony",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/low-poly-l85a2-7947aaf7ad88489c82b1152175e24212",
+   "mb": 1.5
+  },
+  "m67": {
+   "uid": "26eda181849f4d188f69105302fd7b65",
+   "title": "M67 Fragmentation Grenade",
+   "author": "FJH",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/m67-fragmentation-grenade-26eda181849f4d188f69105302fd7b65",
+   "mb": 3.4
+  },
+  "rpg": {
+   "uid": "99c0af8a1803490a86edc48cd3bfc700",
+   "title": "RPG 7 ( Free Model )",
+   "author": "javadbayat",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/rpg-7-free-model-99c0af8a1803490a86edc48cd3bfc700",
+   "mb": 10.6
+  },
+  "molotov": {
+   "uid": "d78c0bfaf7e2448cbd98a485ab079ad2",
+   "title": "Molotov Cocktail",
+   "author": "godlike",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/molotov-cocktail-d78c0bfaf7e2448cbd98a485ab079ad2",
+   "mb": 1.6
+  },
+  "c4": {
+   "uid": "617d754683114b6a8244ececbd03365e",
+   "title": "C4 Explosive",
+   "author": "_Vadim2020_",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/c4-explosive-617d754683114b6a8244ececbd03365e",
+   "mb": 2.3
+  },
+  "gasb": {
+   "uid": "d671d93577b546b3bc8eda586ee75b31",
+   "title": "Gas Bottles Set",
+   "author": "Gamefruit",
+   "license": "CC Attribution",
+   "url": "https://sketchfab.com/3d-models/gas-bottles-set-d671d93577b546b3bc8eda586ee75b31",
+   "mb": 9.9
+  }
+ },
+ "polyhaven_cc0": [
+  "ArmChair_01",
+  "CashRegister_01",
+  "ClassicNightstand_01",
+  "CoffeeTable_01",
+  "GothicBed_01",
+  "SchoolChair_01",
+  "Shelf_01",
+  "Sofa_01",
+  "Television_01",
+  "WetFloorSign_01",
+  "WoodenTable_01",
+  "bar_chair_round_01",
+  "boombox",
+  "cardboard_box_01",
+  "concrete_road_barrier_02",
+  "covered_car",
+  "crowbar_01",
+  "dartboard",
+  "dining_table",
+  "electric_stove",
+  "exterior_aircon_unit",
+  "fancy_picture_frame_01",
+  "fern_02",
+  "flood_lights",
+  "hanging_picture_frame_01",
+  "long_life_food",
+  "medical_box",
+  "medical_tape",
+  "metal_jerrycan",
+  "metal_office_desk",
+  "metal_trash_can",
+  "modular_fire_escape",
+  "modular_street_seating",
+  "mounted_fluorescent_lights",
+  "nettle_plant",
+  "old_military_crate",
+  "old_tyre",
+  "painted_wooden_bench",
+  "painted_wooden_cabinet",
+  "painted_wooden_cabinet_02",
+  "painted_wooden_chair_01",
+  "painted_wooden_nightstand",
+  "plastic_bottle_gallon",
+  "plastic_crate_01",
+  "plastic_monobloc_chair_01",
+  "portable_generator",
+  "rollershutter_door",
+  "rollershutter_window_01",
+  "round_wooden_table_01",
+  "russian_food_cans_01",
+  "service_pistol",
+  "shrub_02",
+  "shrub_03",
+  "shrub_04",
+  "sofa_02",
+  "steel_frame_shelves_01",
+  "street_lamp_01",
+  "street_rat",
+  "trashbag",
+  "utility_box_01",
+  "vintage_day_bed",
+  "vintage_flashlight",
+  "vintage_microwave",
+  "vintage_radio_transceiver",
+  "vintage_suitcase",
+  "wall_clock",
+  "weed_plant_02",
+  "wheelchair_01",
+  "wine_barrel_01",
+  "wine_bottles_01",
+  "wooden_axe_02",
+  "wooden_bookshelf_worn",
+  "wooden_crate_01"
+ ]
+}
