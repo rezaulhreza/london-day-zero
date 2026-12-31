@@ -1,0 +1,326 @@
+{
+"bc1": {
+"who": "BROADCAST",
+"text": "This is an emergency broadcast from His Majesty's Government. It is day fourteen. A final evacuation flight will leave from Westminster Bridge at five forty this morning. There will be no further flights.",
+"radio": true
+},
+"bc2": {
+"who": "BROADCAST",
+"text": "Stay indoors after dark. Do not approach the infected. Do not attempt to help the infected, even if you know them.",
+"radio": true
+},
+"bc3": {
+"who": "BROADCAST",
+"text": "No rescue is planned for your area. Stay quiet, stay hidden, and stay alive until morning.",
+"radio": true
+},
+"bc4": {
+"who": "BROADCAST",
+"text": "All residents of Lambeth and Southwark. Infected groups are moving towards your position. Lock every door. Good luck.",
+"radio": true
+},
+"n1_1": {
+"who": "NIA",
+"text": "Hello? Is anyone on this channel? If you can hear me, pick up. Please.",
+"radio": true
+},
+"n1_2": {
+"who": "NIA",
+"text": "You're alive. Right. Okay. I'm Nia. Nia Okafor. I'm an engineer, down at Marsh Gate station.",
+"radio": true
+},
+"n1_3": {
+"who": "NIA",
+"text": "They're flying one last helicopter out. Westminster Bridge, twenty to six this morning. After that, London's closed.",
+"radio": true
+},
+"n1_4": {
+"who": "NIA",
+"text": "Come to me, and I can get us most of the way underground. Take something heavy with you. And keep quiet. They hear everything.",
+"radio": true
+},
+"n1_5": {
+"who": "NIA",
+"text": "Stairwells are bad. Stay low, and don't run unless you mean it.",
+"radio": true
+},
+"n2_1": {
+"who": "NIA",
+"text": "You're outside? Good. Keep off the middle of the road. They look slow. Then they see you, and they're not.",
+"radio": true
+},
+"n2_2": {
+"who": "NIA",
+"text": "There's a Fairway supermarket on Marsh Lane. Get some food and water. Batteries too, if there are any left.",
+"radio": true
+},
+"n2_3": {
+"who": "NIA",
+"text": "Cut through the yard beside the Fairway. It brings you out on Bridge Road, facing the station.",
+"radio": true
+},
+"n2_4": {
+"who": "NIA",
+"text": "I've got you on the station camera. There are a lot of them between us. Pick your moment.",
+"radio": true
+},
+"n2_5": {
+"who": "NIA",
+"text": "That scream? That's one of them calling the others. Move!",
+"radio": true
+},
+"n3_1": {
+"who": "NIA",
+"text": "I'm in the staff room, at the bottom of the escalators. The ones down here are asleep. Mostly.",
+"radio": true
+},
+"n3_2": {
+"who": "NIA",
+"text": "You actually came. Sorry. I'd shake your hand, but, you know. You're not bitten? Good."
+},
+"n3_3": {
+"who": "NIA",
+"text": "The tunnel shutter's electric, and the supply's blown a fuse. That one there should fit. The switch is at the far end of the platform."
+},
+"n3_4": {
+"who": "NIA",
+"text": "Power on means lights on, and lights on means they wake up. The second you throw it, we run for the tunnel."
+},
+"n3_5": {
+"who": "NIA",
+"text": "That's done it! The shutter's opening. Go, go, go!"
+},
+"n3_6": {
+"who": "NIA",
+"text": "Up the stairs. The car park brings us out on Baylis Street."
+},
+"n3_7": {
+"who": "NIA",
+"text": "Fresh air. Well, fresh-ish. There are people holed up in a pub near here. The Lamplighter. They've got a nurse."
+},
+"f4_1": {
+"who": "FRANK",
+"text": "Hold it there! Hands where I can see them. Is either of you bitten?"
+},
+"n4_1": {
+"who": "NIA",
+"text": "No, Frank. It's Nia. From the station. We talked on the radio."
+},
+"f4_2": {
+"who": "FRANK",
+"text": "Nia? Bloody hell, girl. Get in, get in. And shut that door."
+},
+"p4_1": {
+"who": "PRIYA",
+"text": "I'm Priya. I was in A and E at Saint Thomas's. I've got bandages, and not much else."
+},
+"t4_1": {
+"who": "TOM",
+"text": "Is it true, about the helicopter? My mum's meant to be at the bridge."
+},
+"p4_2": {
+"who": "PRIYA",
+"text": "Frank won't tell you, so I will. He was bitten on Tuesday. He's burning up. Antibiotics would buy him a day."
+},
+"f4_3": {
+"who": "FRANK",
+"text": "Don't you go risking your neck for an old publican."
+},
+"p4_3": {
+"who": "PRIYA",
+"text": "The army left a medical camp by the river, at the end of Bridge Road. If there's anything left, it's there."
+},
+"p4_4": {
+"who": "PRIYA",
+"text": "You found them. Oh, thank God. Is that for Frank, or are you keeping it?"
+},
+"f4_4": {
+"who": "FRANK",
+"text": "I don't know what to say. Your drinks are free. For life. However long that is."
+},
+"p4_5": {
+"who": "PRIYA",
+"text": "I see. I'll make him comfortable, then. I won't tell him you had a choice."
+},
+"t4_2": {
+"who": "TOM",
+"text": "They're outside. Oh God. There's loads of them."
+},
+"f4_5": {
+"who": "FRANK",
+"text": "Get those windows boarded! Nobody breaks into my pub!"
+},
+"n4_2": {
+"who": "NIA",
+"text": "It's thinning out. Back door, now! There's a railway arch on The Cut. We can hide there."
+},
+"f4_6": {
+"who": "FRANK",
+"text": "Go on, the lot of you. I'll hold the bar. I always lock up last."
+},
+"n4_3": {
+"who": "NIA",
+"text": "This is it. Lock the door. Rest a minute. It's the last quiet we'll get."
+},
+"n5_1": {
+"who": "NIA",
+"text": "It's gone half past five. The bridge is straight ahead. Once that helicopter starts up, everything in London will hear it."
+},
+"r5_1": {
+"who": "ROURKE",
+"text": "Any survivors, this is Captain Rourke. We are on the ground, west side of Westminster Bridge. We lift at five forty. We cannot wait.",
+"radio": true
+},
+"n5_2": {
+"who": "NIA",
+"text": "Listen. Can you hear that? Footsteps. Don't look back. Run!"
+},
+"t5_1": {
+"who": "TOM",
+"text": "They're right behind us!"
+},
+"r5_2": {
+"who": "ROURKE",
+"text": "I see you! Keep moving! Do not stop on the bridge!",
+"radio": true
+},
+"r5_3": {
+"who": "ROURKE",
+"text": "Two minutes! Whoever is here gets a seat!",
+"radio": true
+},
+"r5_4": {
+"who": "ROURKE",
+"text": "One minute! Get in, or get left!",
+"radio": true
+},
+"r5_5": {
+"who": "ROURKE",
+"text": "Is that everyone? Right. Get in. Get in!"
+},
+"r5_6": {
+"who": "ROURKE",
+"text": "Stop there. Look at your eyes. I'm sorry. I can't let you on this aircraft."
+},
+"e_all": {
+"who": "NIA",
+"text": "We never found out how many people were left in the city. I only know how many were in that helicopter. All of us."
+},
+"e_some": {
+"who": "NIA",
+"text": "There were empty seats. Nobody sat in them. Nobody said anything until we were over the sea."
+},
+"e_alone": {
+"who": "ROURKE",
+"text": "One survivor recovered from Westminster. Name of Sam. They haven't spoken yet. I haven't asked.",
+"radio": true
+},
+"e_left": {
+"who": "NIA",
+"text": "I watched the bridge until the fog took it. You were still standing there. You waved."
+},
+"nia_follow": {
+"who": "NIA",
+"text": "Right behind you."
+},
+"nia_stay": {
+"who": "NIA",
+"text": "Fine. Don't be long."
+},
+"nia_fear": {
+"who": "NIA",
+"text": "There's too many of them!"
+},
+"nia_hurt": {
+"who": "NIA",
+"text": "I'm hurt! It's all right. Keep going."
+},
+"nia_behind": {
+"who": "NIA",
+"text": "Behind you!"
+},
+"nia_good": {
+"who": "NIA",
+"text": "Nice one."
+},
+"nia_bleed": {
+"who": "NIA",
+"text": "You're bleeding. Sort it out before they smell it."
+},
+"nia_torch": {
+"who": "NIA",
+"text": "Your torch is going."
+},
+"nia_quiet": {
+"who": "NIA",
+"text": "Quiet. There's one close."
+},
+"frank_follow": {
+"who": "FRANK",
+"text": "Lead on. I'm not as slow as I look."
+},
+"frank_stay": {
+"who": "FRANK",
+"text": "I'll mind the door."
+},
+"frank_fear": {
+"who": "FRANK",
+"text": "Get back, you filthy animals!"
+},
+"frank_hurt": {
+"who": "FRANK",
+"text": "Agh! It's nothing. I've had worse on a Friday night."
+},
+"priya_follow": {
+"who": "PRIYA",
+"text": "I'm with you."
+},
+"priya_stay": {
+"who": "PRIYA",
+"text": "All right. Please come back."
+},
+"priya_fear": {
+"who": "PRIYA",
+"text": "They're too close! They're too close!"
+},
+"priya_hurt": {
+"who": "PRIYA",
+"text": "I'm bleeding. I can walk. I can walk."
+},
+"priya_heal": {
+"who": "PRIYA",
+"text": "Hold still. This will sting."
+},
+"tom_follow": {
+"who": "TOM",
+"text": "Okay. Okay, I'm coming."
+},
+"tom_stay": {
+"who": "TOM",
+"text": "You're coming back, though? Right?"
+},
+"tom_fear": {
+"who": "TOM",
+"text": "I can't do this. I can't do this!"
+},
+"tom_hurt": {
+"who": "TOM",
+"text": "It got me! It got me!"
+},
+"d_tom": {
+"who": "NIA",
+"text": "Tom. No. No, no. He was just a kid."
+},
+"d_priya": {
+"who": "NIA",
+"text": "Priya's gone. We can't help her. We have to keep moving."
+},
+"d_frank": {
+"who": "NIA",
+"text": "Oh, Frank. You stubborn old man."
+},
+"d_nia": {
+"who": "PRIYA",
+"text": "Nia's dead. Don't stop. She'd want us to run."
+}
+}
