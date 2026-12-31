@@ -21,6 +21,19 @@ static func setup() -> void:
 		an.loop_mode = Animation.LOOP_LINEAR if info[k].loop else Animation.LOOP_NONE
 		lib.add_animation(n, an)
 	a.free()
+	# the source clips for talking and folded arms stand with the feet far apart, and the scared clip holds the arms out sideways
+	for n in ["h_talk", "h_fold"]: _relaxed_legs(lib.get_animation(n), lib.get_animation("h_idle"))
+	lib.remove_animation("h_scared")
+	lib.add_animation("h_scared", lib.get_animation("h_fold").duplicate(true))
+static func _relaxed_legs(an: Animation, from: Animation) -> void:
+	for i in an.get_track_count():
+		var path := an.track_get_path(i)
+		var b := String(path.get_concatenated_subnames())
+		if not (b == "pelvis" or b.begins_with("thigh") or b.begins_with("calf") or b.begins_with("foot") or b.begins_with("ball")): continue
+		var j := from.find_track(path, an.track_get_type(i))
+		if j < 0: continue
+		for k in range(an.track_get_key_count(i) - 1, -1, -1): an.track_remove_key(i, k)
+		for k in from.track_get_key_count(j): an.track_insert_key(i, from.track_get_key_time(j, k) * an.length / from.length, from.track_get_key_value(j, k))
 
 static func material(src: BaseMaterial3D, cname: String, tints: Dictionary, desat := 0.0) -> Material:
 	var nm: String = src.resource_name
