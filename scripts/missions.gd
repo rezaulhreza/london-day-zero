@@ -70,7 +70,9 @@ func place(q: Vector3, yaw: float) -> void:
 	p.set_yaw(yaw)
 	p.reset_physics_interpolation()
 func look_yaw(a: Vector3, b: Vector3) -> float: return atan2(a.x - b.x, a.z - b.z)
-func nav(q: Vector3) -> Vector3: return NavigationServer3D.map_get_closest_point(w.get_world_3d().navigation_map, q)
+func nav(q: Vector3) -> Vector3:
+	var c := NavigationServer3D.map_get_closest_point(w.get_world_3d().navigation_map, q)
+	return c if c.distance_to(q) < 6.0 else q # the map answers with the origin until its first sync
 func put(kind: int, q: Vector3, st := -1, yaw := INF) -> Infected:
 	var z := w.infected.spawn(kind, nav(q) + Vector3(0, .05, 0), randf() * TAU if yaw == INF else yaw)
 	if st >= 0: z.st = st; z._play(z._idle_anim(), 0.0)
@@ -191,7 +193,7 @@ func _m1() -> void:
 	p.cam_scripted = true
 	var bed: Vector3 = w.spots.bedlook
 	var stand: Vector3 = w.spots.wake
-	place(stand, look_yaw(stand, stand + Vector3(-1, 0, .3)))
+	place(stand, look_yaw(stand, stand + Vector3(1, 0, 1)))
 	p.head.global_transform = Transform3D(Basis.from_euler(Vector3(1.15, PI / 2, .12)), bed + Vector3(0, .12, 0))
 	p.hp = 82
 	hud.on = false
@@ -271,7 +273,7 @@ func _m1() -> void:
 func _release_pos() -> Vector3: return w.refs.front[0].global_position + Vector3(-.62, 1.3, -.28)
 
 func _pop_streets() -> void:
-	for q in [[166, 97, 0], [157, 95, 0], [146, 98.5, 0], [136, 94, 1], [120, 98, 0], [110, 95, 2], [92, 98, 0], [141, 60, 0], [139, 40, 2], [143, 30, 0]]: put(q[2], Vector3(q[0], .1, q[1]), S.DORMANT if q[2] == 2 else S.IDLE)
+	for q in [[153, 99, 0], [150, 95, 0], [146, 98.5, 0], [136, 94, 1], [120, 98, 0], [110, 95, 2], [92, 98, 0], [141, 60, 0], [139, 40, 2], [143, 30, 0]]: put(q[2], Vector3(q[0], .1, q[1]), S.DORMANT if q[2] == 2 else S.IDLE)
 	for q in [[122, 70], [132, 80], [138, 66], [118, 82]]: put(T.WANDERER, Vector3(q[0], .1, q[1]), S.FEED if q[0] == 138 else S.IDLE)
 	for q in [[134, 2, 0], [122, -3, 0], [112, 3, 1], [104, -4, 0], [94, 4, 0], [88, -5, 4], [80, 1, 0], [70, -4, 0], [61, 4, 3], [98, 1, 0], [152, -1, 0]]: put(q[2], Vector3(q[0], .1, q[1]), S.IDLE)
 
@@ -311,7 +313,7 @@ func _m2() -> void:
 func _m3() -> void:
 	clear_far(30)
 	var yb := -14.0
-	for q in [[78, -57, 2], [70, -61, 2], [85, -58, 2], [60, -69, 2], [68, -68, 2], [88, -69, 2], [104, -68, 2], [120, -69, 3], [52, -69, 2]]: put(q[2], Vector3(q[0], yb, q[1]), S.DORMANT if q[2] == 2 else S.IDLE)
+	for q in [[70, -66, 2], [86, -66, 2], [58, -69, 2], [88, -69, 2], [104, -68, 2], [120, -69, 3], [52, -69, 2]]: put(q[2], Vector3(q[0], yb, q[1]), S.DORMANT if q[2] == 2 else S.IDLE)
 	put(T.CRAWLER, Vector3(148, yb - 1, -72))
 	var nia: Survivor = party.get("nia")
 	if not living("nia"): nia = survivor("nia", Vector3(95.4, yb, -61.4), -PI / 2, "h_scared")

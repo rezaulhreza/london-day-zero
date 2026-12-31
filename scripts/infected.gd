@@ -152,7 +152,7 @@ func _physics_process(dt: float) -> void:
 					if not is_instance_valid(target) or not target.alive: target = null; _go(S.IDLE, 2); return
 					g = target.global_position if alert > .3 else last_seen
 					var fl := Vector2(g.x - global_position.x, g.z - global_position.z).length()
-					if fl < (1.15 if not crawl else 1.0) and absf(g.y - global_position.y) < 1.3 and cd <= 0: _attack(); return
+					if fl < (1.15 if not crawl else 1.0) and absf(g.y - global_position.y) < 1.3 and cd <= 0 and _my_turn(): _attack(); return
 					if alert <= .02: goal = last_seen; _go(S.INVESTIGATE); return
 				var mv := _steer(g, dt); want = mv
 				var close := Vector2(g.x - global_position.x, g.z - global_position.z).length() < (.95 if st == S.CHASE else 1.2)
@@ -245,6 +245,13 @@ func _unstick() -> void:
 	stagger_v = global_basis.x * (1.4 if randf() < .5 else -1.4); repath = 0
 
 # ---------- attacking ----------
+## A crowd takes turns: two at a time at most, with a short gap after each hit that lands.
+func _my_turn() -> bool:
+	if target != Game.player: return true
+	if Game.player.since_hit < 1.1 / Game.hard(): return false
+	var busy := 0
+	for z in Game.infected: if is_instance_valid(z) and z != self and z.target == target and z.st in [S.ATTACK, S.GRAB]: busy += 1
+	return busy < 2
 func _attack() -> void:
 	st = S.ATTACK; atk_t = 0; atk_hit = false
 	var grab: bool = target == Game.player and not crawl and randf() < .34 and Game.player.can_be_grabbed() and hp > 25

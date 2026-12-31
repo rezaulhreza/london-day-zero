@@ -25,6 +25,7 @@ func _ready() -> void:
 	add_child(menus)
 	menus.loading()
 	if Game.auto.has("smoke") and not get_tree().root.has_node("Smoke"): get_tree().root.add_child.call_deferred(load("res://tests/smoke.gd").new())
+	if Game.auto.has("idle") and ResourceLoader.exists("res://tests/idle.gd"): add_child(load("res://tests/idle.gd").new())
 	if Game.auto.has("bot") and ResourceLoader.exists("res://tests/bot.gd"): add_child(load("res://tests/bot.gd").new())
 	await get_tree().process_frame
 	await get_tree().process_frame

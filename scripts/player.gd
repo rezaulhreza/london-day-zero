@@ -5,7 +5,7 @@ signal changed
 var hp := 100.0; var stamina := 100.0; var hunger := 80.0; var thirst := 75.0; var infection := 0.0; var bleed := 0.0; var leg := 0.0; var pain := 0.0; var battery := 100.0; var breath := 0.0
 var alive := true; var crouching := false; var sprinting := false; var frozen := false; var aiming := false; var blocking := false; var god := false; var exhausted := false
 var yaw := 0.0; var pitch := 0.0; var lean := 0.0; var eye := 1.66; var look_in := Vector2.ZERO; var punch := Vector3.ZERO; var punch_v := Vector3.ZERO
-var head: Node3D; var cam: Camera3D; var vm: ViewModel; var torch: SpotLight3D; var fill: OmniLight3D; var body: Dictionary; var pose: ProcPose
+var head: Node3D; var cam: Camera3D; var vm: ViewModel; var torch: SpotLight3D; var near_k := 1.0; var fill: OmniLight3D; var body: Dictionary; var pose: ProcPose
 var cs: CollisionShape3D; var cap: CapsuleShape3D
 var weapons: Array[String] = ["fists"]; var cur := 0; var items := {}; var mags := {}; var dura := {}; var torch_has := false; var torch_on := false
 var cd := 0.0; var atk := {}; var hold_t := -1.0; var chain := 0; var block_t := 0.0; var reload_t := -1.0; var ads := 0.0; var use_hold := 0.0; var use_target: Node = null; var throw_hold := -1.0
@@ -288,6 +288,7 @@ func throw() -> void:
 # ---------- being attacked ----------
 func hurt(d: float, from: Vector3, who: Node = null, quiet := false) -> void:
 	if not alive or god or dodge_t > 0 and who != null: return
+	if who is Infected and since_hit < .35: return
 	var to := (from - global_position); var ang := wrapf(atan2(-to.x, -to.z) - yaw, -PI, PI); last_dir = ang
 	if blocking and who and absf(ang) < 1.1:
 		Sfx.at("hit_wood" if W().snd == "wood" else "hit_metal", global_position + Vector3(0, 1.3, 0), 0); use_stamina(9 + d * .5); vm.kick_v += .6; Game.rumble(.6, .5, .15); _wear(1); d *= .15
@@ -309,7 +310,7 @@ func _grab_tick(dt: float) -> void:
 	if not is_instance_valid(grabber) or grabber.st != Infected.S.GRAB: release_grab(false); return
 	var z := grabber; var f := z.global_position - global_position; f.y = 0; var want := global_position + f.normalized() * .78; z.global_position = z.global_position.lerp(Vector3(want.x, global_position.y, want.z), 1 - exp(-10 * dt)); z.rotation.y = lerp_angle(z.rotation.y, atan2(-f.x, -f.z), 1 - exp(-12 * dt)); z._play("grab", .2, 1.0); if z.anim.current_animation_position > .95: z.anim.seek(.62)
 	var a := _to_angles(z.global_position + Vector3(0, 1.55, 0)); yaw = lerp_angle(yaw, a.x, 1 - exp(-9 * dt)); pitch = lerpf(pitch, a.y, 1 - exp(-9 * dt)); punch_v += Vector3(randfn(0, 1), randfn(0, 1), randfn(0, 1)) * dt * 9
-	z.pose.look = cam.global_position; hurt_slow(dt * 7.0 * Game.hard())
+	z.pose.look = cam.global_position; hurt_slow(dt * 4.5 * Game.hard())
 	if Input.is_action_just_pressed("interact") or Input.is_action_just_pressed("attack") or Input.is_action_just_pressed("jump") or has_meta("auto_fight"): grab_p += .13 if not has_meta("auto_fight") else dt * 1.4; Game.rumble(.3, .6, .08); use_stamina(1.5)
 	grab_p = maxf(0, grab_p - dt * .16); if hud(): hud().struggle_p(grab_p)
 	if grab_p >= 1: release_grab(true)
@@ -439,7 +440,7 @@ func _process(dt: float) -> void:
 	torch.global_transform = Transform3D(Basis(torch_q), lp)
 	if battery < 18 and torch_on: if randf() < dt * (3 + (18 - battery) * .4): flick = randf_range(.05, .6)
 	flick = minf(1, flick + dt * 5); torch.visible = torch_on; torch.light_energy = 7.5 * flick * lerpf(.35, 1, clampf(battery / 25, 0, 1)); torch.light_volumetric_fog_energy = .75
-	fill.visible = torch_on; if torch_on: var h := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(lp, lp - torch.global_basis.z * 9, 1 | 2)); fill.global_position = fill.global_position.lerp(h.position + h.normal * .5 if h else lp - torch.global_basis.z * 4, 1 - exp(-9 * dt)); fill.light_energy = .32 * flick * clampf(battery / 25, .3, 1)
+	fill.visible = torch_on; if torch_on: var h := get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(lp, lp - torch.global_basis.z * 9, 1 | 2)); var wall_k: float = smoothstep(.5, 5.5, lp.distance_to(h.position)) if h else 1.0; near_k = lerpf(near_k, lerpf(.22, 1.0, wall_k), 1 - exp(-7 * dt)); torch.light_energy *= near_k; fill.global_position = fill.global_position.lerp(h.position + h.normal * .5 if h else lp - torch.global_basis.z * 4, 1 - exp(-9 * dt)); fill.light_energy = .32 * flick * clampf(battery / 25, .3, 1)
 	for m in vm.torch.find_children("lens*", "MeshInstance3D", true, false): m.get_surface_override_material(0).emission_energy_multiplier = 9.0 * flick if torch_on else 0.0
 	hb -= dt; if alive and hp < 38 and hb <= 0: hb = lerpf(.62, 1.0, hp / 38); Sfx.ui("heartbeat", lerpf(2, -9, hp / 38), 1, "World"); Game.rumble(.0, .22 * (1 - hp / 38) + .05, .09)
 	body.root.position = Vector3(0, 0, -.17 if not crouching else -.30); body.root.visible = alive and vault.is_empty() and not cam_scripted
