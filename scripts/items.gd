@@ -40,6 +40,8 @@ static func name_of(id: String) -> String: return W[id].n if W.has(id) else DB[i
 ## Loads a held or dropped weapon. The rifle has no textures of its own, so it gets worn-metal and polymer detail here.
 static func weapon_scene(id: String) -> Node3D:
 	var n: Node3D = load("res://assets/weapons/%s/%s.gltf" % [id, id]).instantiate()
+	if id == "m67": # the source model is smaller than a real 64 mm grenade
+		for m: Node3D in n.get_children(): m.scale *= 1.6
 	if id != "l85": return n
 	for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false):
 		for i in m.mesh.get_surface_count():

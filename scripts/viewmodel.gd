@@ -6,7 +6,7 @@ var p := Vector3.ZERO; var q := Quaternion.IDENTITY          # current weapon tr
 var clip := []; var ct := 0.0; var clip_len := 0.0; var clip_on := false; var hitstop := 0.0
 var sway := Vector2.ZERO; var bob := 0.0; var bob_amt := 0.0; var kick := 0.0; var kick_v := 0.0; var kick_r := 0.0; var land := 0.0
 var aim := 0.0; var block := 0.0; var low := 1.0; var lower_to := 0.0; var push_t := -1.0; var grab := 0.0; var grab_on := false; var rel_t := -1.0; var rel_len := 1.0; var use_t := -1.0; var torch_on := false; var torch_up := 0.0; var sprint := 0.0; var cook := 0.0; var crouch := 0.0; var throw_t := -1.0
-var lh := Transform3D(); var rh := Transform3D(); var lpose := "open"; var rpose := "open"; var fcur := {}; var shell_hidden := false
+var lh := Transform3D(); var rh := Transform3D(); var lpose := "open"; var rpose := "open"; var fcur := {}; var shell_hidden := false; var tl_reload := 0.0
 const EYE := Vector3(0, 1.685, .085)
 # finger flexion in degrees: index1 index2 fingers1 fingers2 thumb1(flex, across) thumb2
 const POSES := {
@@ -17,11 +17,17 @@ const GR := {
 	fists = {}, pipe = {r = [Vector3(0, 0, 0), Vector3(0, 1, .22), Vector3(.05, .1, -1), .017, "grip"]}, crowbar = {r = [Vector3(0, 0, 0), Vector3(0, 1, .22), Vector3(.05, .1, -1), .012, "grip"]},
 	cricket_bat = {r = [Vector3(0, .0, 0), Vector3(0, 1, .25), Vector3(.1, .15, -1), .018, "grip"], l = [Vector3(0, -.098, 0), Vector3(0, 1, .25), Vector3(-.1, .15, -1), .018, "grip"]},
 	fire_axe = {r = [Vector3(0, .02, 0), Vector3(0, 1, .25), Vector3(.1, .15, -1), .019, "grip"], l = [Vector3(0, -.20, .0), Vector3(0, 1, .25), Vector3(-.1, .15, -1), .019, "grip"]},
-	pistol = {r = [Vector3(0, -.012, .006), Vector3(0, 1, .34), Vector3(.05, -.2, -1), .017, "trigger"], l = [Vector3(-.012, -.022, -.010), Vector3(.12, .9, -.25), Vector3(.35, -.12, -1), .036, "cup"]},
-	shotgun = {r = [Vector3(0, -.012, .012), Vector3(0, .62, -.72), Vector3(.05, -.62, -.72), .021, "trigger"], l = [Vector3(0, .008, -.36), Vector3(-.1, -.05, -1), Vector3(.95, .12, -.35), .026, "cup"]},
-	l85 = {r = [Vector3(0, .0, .008), Vector3(0, 1, .30), Vector3(.05, -.1, -1), .020, "trigger"], l = [Vector3(0, .055, -.24), Vector3(-.1, -.05, -1), Vector3(.95, .12, -.35), .031, "cup"]},
+	pistol = {r = [Vector3(0, -.006, -.002), Vector3(-.10, 1, .22), Vector3(.10, -.22, -1), .012, "trigger"], l = [Vector3(0, -.022, -.014), Vector3(.10, 1, -.30), Vector3(.22, -.34, -1), .026, "cup"]},
+	shotgun = {r = [Vector3(0, -.018, .006), Vector3(-.12, .95, -.38), Vector3(.10, -.40, -.92), .017, "trigger"], l = [Vector3(0, .008, -.36), Vector3(-.1, -.05, -1), Vector3(.95, .12, -.35), .026, "cup"]},
+	l85 = {r = [Vector3(0, .030, -.006), Vector3(-.1, 1, .25), Vector3(.1, -.2, -1), .012, "trigger"], l = [Vector3(0, .055, -.24), Vector3(-.1, -.05, -1), Vector3(.95, .12, -.35), .031, "cup"]},
 	rpg = {r = [Vector3(0, -.01, .0), Vector3(0, 1, .2), Vector3(.05, -.1, -1), .020, "trigger"], l = [Vector3(0, -.01, .235), Vector3(0, 1, .1), Vector3(.2, -.05, -1), .020, "grip"]},
-	m67 = {r = [Vector3(0, 0, 0), Vector3(-.2, 1, .1), Vector3(-.1, .3, -1), .030, "cup"]}, molotov = {r = [Vector3(0, -.01, 0), Vector3(0, 1, .2), Vector3(0, .1, -1), .034, "cup"]}}
+	m67 = {r = [Vector3(0, -.020, 0), Vector3(-.2, 1, .1), Vector3(-.1, .3, -1), .030, "cup"]}, molotov = {r = [Vector3(-.015, -.015, 0), Vector3(0, 1, .2), Vector3(0, .1, -1), .035, "cup"]}}
+# where each fingertip touches the weapon, in weapon space: index, other fingers, thumb
+const TIPS := {
+	pistol = {r = [Vector3(.004, .030, -.076), Vector3(-.022, -.012, -.022), Vector3(-.022, .050, -.030)], l = [Vector3(.030, .000, -.046), Vector3(.034, -.026, -.030), Vector3(-.024, .040, -.078)]},
+	shotgun = {r = [Vector3(.004, -.034, -.074), Vector3(-.020, -.028, .004), Vector3(-.020, .026, -.012)], l = [Vector3(.034, .024, -.392), Vector3(.034, .022, -.350), Vector3(-.036, .026, -.405)]},
+	l85 = {r = [Vector3(.004, .053, -.046), Vector3(-.018, .008, .0), Vector3(-.018, .062, -.012)], l = [Vector3(.034, .078, -.272), Vector3(.034, .076, -.230), Vector3(-.036, .082, -.285)]}}
+const TIP_LEN := {index = .046, fingers = .048, thumb = .032}
 # hold / aim: [position, shaft-or-up, forward-or-axis]
 const HOLD := {
 	fists = [Vector3(.2, -.5, -.3), Vector3(0, 1, 0), Vector3(0, 0, -1)], pipe = [Vector3(.235, -.255, -.40), Vector3(-.20, .93, -.42), Vector3(-.25, .3, -1)], crowbar = [Vector3(.235, -.245, -.40), Vector3(-.20, .93, -.42), Vector3(-.25, .3, -1)],
@@ -102,7 +108,7 @@ func update(dt: float, look: Vector2, speed: float) -> void:
 		if throw_t > .6: throw_t = -1
 	elif cook > 0: tp = tp.lerp(Vector3(.26, .06, -.18), cook)
 	if rel_t >= 0:
-		rel_t += dt; var u := rel_t / rel_len; var k := smoothstep(0., .15, u) * (1 - smoothstep(.85, 1., u)); tp += Vector3(-.03, .045, .02) * k; tq = tq * Quaternion(Vector3(.35, 0, .55).normalized(), .55 * k) if wid != "shotgun" else tq * Quaternion(Vector3(1, .2, .3).normalized(), .40 * k)
+		rel_t += dt; var u := rel_t / rel_len; var k := smoothstep(0., .15, u) * (1 - smoothstep(.85, 1., u)); tp += (Vector3(-.03, .045, .02) if wid != "shotgun" else Vector3(-.03, .035, -.13)) * k; tq = tq * Quaternion(Vector3(.35, 0, .55).normalized(), .55 * k) if wid != "shotgun" else tq * Quaternion(Vector3(1, .2, .3).normalized(), .40 * k)
 		if u >= 1: rel_t = -1
 	# secondary motion
 	sway = sway.lerp((look * .9).limit_length(9), 1 - exp(-9 * dt)); var am := 1 - aim * .8
@@ -153,7 +159,9 @@ func _hands(dt: float) -> void:
 	if rel_t >= 0:
 		var u := rel_t / rel_len; var mg := Vector3(0, -.10, .02) if wid == "pistol" else (Vector3(0, -.06, .13) if wid == "l85" else (Vector3(0, .06, -.14) if wid == "shotgun" else Vector3(0, .1, -.45)))
 		var o := smoothstep(.12, .22, u) * (1 - smoothstep(.80, .92, u)); var dn := smoothstep(.26, .40, u) * (1 - smoothstep(.46, .62, u)); var at := T * mg
-		tl = tl.interpolate_with(hand(at + (Vector3(-.05, -.09, .02) if wid != "shotgun" else Vector3(-.115, .045, .085)).lerp(Vector3(-.16, -.42, .2), dn), Vector3(.55, .5, -.6) if wid != "shotgun" else Vector3(.62, .45, .62), Vector3(.5, .85, -.1) if wid != "shotgun" else Vector3(.80, -.22, -.62)), o); pl = "cup" if wid != "shotgun" else "pinch"
+		if wid == "shotgun": dn = 1 - smoothstep(.46, .62, u) # straight to the pocket, then back with the cartridges
+		tl = tl.interpolate_with(hand(at + (Vector3(-.05, -.09, .02) if wid != "shotgun" else Vector3(-.125, .020, .075)).lerp(Vector3(-.16, -.42, .2), dn), Vector3(.55, .5, -.6) if wid != "shotgun" else Vector3(.45, .75, .45), Vector3(.5, .85, -.1) if wid != "shotgun" else Vector3(.86, -.12, -.50)), o); pl = "cup" if wid != "shotgun" else "pinch"
+		tl_reload = o
 		if wid == "shotgun": _held_shells(u > .40 and u < .66)
 		if parts.has("mag"): parts.mag.visible = not (u > .24 and u < .5); parts.mag.position = Vector3(0, -.28 * clampf((u - .16) / .08, 0, 1), .05) if u < .3 else Vector3(0, -.22 * (1 - smoothstep(.5, .68, u)), .03 * (1 - smoothstep(.5, .68, u)))
 		if parts.has("barrels"): parts.barrels.rotation.x = -.62 * smoothstep(.10, .22, u) * (1 - smoothstep(.78, .86, u))
@@ -167,8 +175,13 @@ func _hands(dt: float) -> void:
 		use_t += dt; var o := smoothstep(0., .25, use_t) * (1 - smoothstep(.9, 1.15, use_t)); var c := use_t * 9; tl = tl.interpolate_with(hand(Vector3(-.06, -.2, -.34), Vector3(.2, .8, .3), Vector3(1, .1, -.3)), o); tr = tr.interpolate_with(hand(Vector3(.05 + cos(c) * .04, -.19 + sin(c) * .05, -.31), Vector3(-.4, .6, .4), Vector3(-1, .1, -.3)), o * (1.0 if wid == "fists" else 0.0)); if use_t > 1.15: use_t = -1
 	var k := 1 - exp(-26 * dt); if g.has("l") and rel_t < 0 and push_t < 0: k = 1
 	lh = lh.interpolate_with(tl, k); rh = tr if g.has("r") else rh.interpolate_with(tr, 1 - exp(-26 * dt))
-	if shells and shells.visible: shells.transform = lh * Transform3D(Basis.IDENTITY, Vector3(.026, .128, .040))
+	if shells and shells.visible: shells.transform = lh * Transform3D(Basis.IDENTITY, Vector3(.050, .150, .052))
 	_arm("l", lh, 1.0); _arm("r", rh, -1.0); _fingers("l", pl, dt); _fingers("r", pr, dt)
+	var tips: Dictionary = TIPS.get(wid, {}); var free := rel_t >= 0 or push_t >= 0 or use_t >= 0 or grab > .01
+	_contact("r", tips, g.get("r", []), rh.affine_inverse() * T, grab < .01 and g.has("r"), dt)
+	if rel_t >= 0 and wid == "shotgun" and tl_reload > .01:
+		for q in [["index", Vector3(.040, .150, .046)], ["fingers", Vector3(.052, .132, .004)], ["thumb", Vector3(.036, .122, .060)]]: _reach(q[0], "l", q[1], tl_reload)
+	_contact("l", tips, [Vector3.ZERO, Vector3.ZERO, Vector3.ZERO, .0165, "grip"] if torch.visible else g.get("l", []), lh.affine_inverse() * T, not free and (g.has("l") or torch.visible), dt)
 
 ## Two cartridges between the finger and thumb while the shotgun is open.
 var shells: Node3D
@@ -219,5 +232,42 @@ func _fingers(s: String, pose: String, dt: float) -> void:
 		var tgt: Vector3 = THUMB[pose] * Vector3(sg, 1, 1); var tip0: Vector3 = tr0.origin + (tr0.basis.y * rest[bone["thumb_02_" + s]].origin.distance_to(rest[ti].origin) + tr0.basis.y * .03); var a := (tip0 - tr0.origin).normalized(); var b := (tgt - tr0.origin).normalized(); var ax := a.cross(b)
 		if ax.length() > .01: cur = Quaternion(ax.normalized(), minf(a.angle_to(b), 1.05))
 	var key := "t" + s; var pq: Quaternion = fcur.get(key, cur); pq = pq.slerp(cur, k); fcur[key] = pq; skel.set_bone_pose_rotation(ti, (Basis(pq) * tr0.basis.orthonormalized()).get_rotation_quaternion())
+## Closes each finger on its contact point. The joints only bend the way a finger bends.
+func _contact(s: String, tips: Dictionary, bar: Array, to_hand: Transform3D, on: bool, dt: float) -> void:
+	var key := "ik" + s
+	var w: float = move_toward(fcur.get(key, 0.0), 1.0 if on and (tips.has(s) or bar.size() > 0) else 0.0, dt * 7.0)
+	fcur[key] = w
+	if w <= 0.0: return
+	var names := ["index", "fingers", "thumb"]
+	var pts := []
+	if tips.has(s): for q in tips[s]: pts.append(to_hand * (q as Vector3))
+	elif bar.size() > 0: pts = _wrap(bar[3], 1.0 if s == "r" else -1.0, bar[4] == "trigger")
+	for i in pts.size(): if pts[i] != null: _reach(names[i], s, pts[i], smoothstep(0.0, 1.0, w))
+## Contact points for a round handle in the palm: fingers go round the front, the thumb closes from behind over them.
+func _wrap(r: float, side: float, trigger: bool) -> Array:
+	var c := Vector3(-side * (r + .016), .078, .0)
+	var a := clampf(.088 / (r + .009), 1.8, 3.55)
+	var b := clampf(.088 / (r + .014), 1.1, 2.75)
+	var f := c + Vector3(side * cos(a), sin(a), 0) * (r + .009)
+	var th := c + Vector3(side * cos(b), -sin(b), 0) * (r + .019) + Vector3(0, .012, .047)
+	return [null if trigger else f + Vector3(0, 0, .040), f, th]
+func _reach(n: String, s: String, target: Vector3, w: float) -> void:
+	var i1: int = bone[n + "_01_" + s]; var i2: int = bone[n + "_02_" + s]
+	var r1 := skel.get_bone_rest(i1); var r2 := skel.get_bone_rest(i2)
+	var b1 := r1.basis.orthonormalized(); var b2 := b1 * r2.basis.orthonormalized()
+	var l1 := r2.origin.length(); var l2: float = TIP_LEN[n]
+	var hinge := b1.z * (1.0 if s == "r" else -1.0)
+	var d := target - r1.origin
+	var dist := clampf(d.length(), absf(l1 - l2) + .006, (l1 + l2) * .995)
+	var dir := d.normalized()
+	var ax := (hinge - dir * hinge.dot(dir)).normalized()
+	var a := acos(clampf((l1 * l1 + dist * dist - l2 * l2) / (2.0 * l1 * dist), -1.0, 1.0))
+	var d1 := dir.rotated(ax, -a)
+	var d2 := (dir * dist - d1 * l1).normalized()
+	var m1 := _map(b1, b1.y, hinge, d1, ax)
+	var h2 := (hinge - b2.y * hinge.dot(b2.y)).normalized()
+	var m2 := _map(b2, b2.y, h2, d2, ax)
+	skel.set_bone_pose_rotation(i1, skel.get_bone_pose_rotation(i1).slerp(m1.get_rotation_quaternion(), w))
+	skel.set_bone_pose_rotation(i2, skel.get_bone_pose_rotation(i2).slerp((m1.inverse() * m2).get_rotation_quaternion(), w))
 func _bend(b: String, ax: Vector3, a: float) -> void:
 	var i: int = bone[b]; skel.set_bone_pose_rotation(i, skel.get_bone_rest(i).basis.get_rotation_quaternion() * Quaternion(ax, a))

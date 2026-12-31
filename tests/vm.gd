@@ -14,6 +14,10 @@ func _ready():
 	elif Game.auto.get("set") == "close":
 		for w in ["pipe","cricket_bat","pistol","shotgun","l85","fists"]: S.append([w,"c0"]); S.append([w,"c1"])
 		S.append(["pipe","t0"]); S.append(["pipe","t1"]); S.append(["pistol","aim"]); S.append(["shotgun","aim"])
+	elif Game.auto.get("set") == "gun":
+		var gw: String = Game.auto.w
+		for q in ["", "aim", "sprint", "turn", "down"]: S.append([gw, q])
+		for q in 7: S.append([gw, "reload", (.20 + q * .085) * (1.7 if gw == "pistol" else 2.4)])
 	elif Game.auto.get("set") == "rel":
 		for q in [.3, .6, .9, 1.1, 1.3, 1.5, 1.7, 2.0]: S.append(["shotgun", "reload", q])
 		for q in [.3, .6, .9, 1.2]: S.append(["pistol", "reload", q])
@@ -24,6 +28,9 @@ func _ready():
 		for k in 60: v.update(.033, Vector2.ZERO, 0)
 		match s[1]:
 			"aim": v.aim = 1
+			"sprint": v.sprint = 1; for k in 40: v.update(.016, Vector2.ZERO, 5.5)
+			"turn": for k in 12: v.update(.016, Vector2(8, 5), 2)
+			"down": v.low = .45; v.update(.016, Vector2.ZERO, 0)
 			"torch": v.torch_on = true
 			"block": v.block = 1
 			"push": v.push_t = 0; for k in 10: v.update(.016, Vector2.ZERO, 0)
@@ -39,5 +46,5 @@ func _ready():
 			for k in 60: v.update(.033, Vector2.ZERO, 0)
 			var c: Vector3 = (v.lh if s[1][0] == "t" else v.rh) * Vector3(0,.07,0); cam.fov = 50; cam.position = c + (Vector3(-.28,.1,-.05) if s[1][1] == "0" else Vector3(.12,.2,-.25)); cam.look_at(c)
 		for k in 3: await get_tree().process_frame
-		var im := get_viewport().get_texture().get_image(); im.resize(480, 300); im.convert(Image.FORMAT_RGB8); sheet.blit_rect(im, Rect2i(0,0,480,300), Vector2i((i%4)*480, (i/4)*300)); i += 1
-	sheet.save_jpg("user://vm_%s.jpg" % Game.auto.get("set","hold"), .9); get_tree().quit()
+		var im := get_viewport().get_texture().get_image(); im = im.get_region(Rect2i(160, 200, 960, 600)) if Game.auto.get("set") == "gun" else im; im.resize(480, 300); im.convert(Image.FORMAT_RGB8); sheet.blit_rect(im, Rect2i(0,0,480,300), Vector2i((i%4)*480, (i/4)*300)); i += 1
+	sheet.save_jpg("user://vm_%s%s.jpg" % [Game.auto.get("set","hold"), Game.auto.get("w", "")], .9); get_tree().quit()
